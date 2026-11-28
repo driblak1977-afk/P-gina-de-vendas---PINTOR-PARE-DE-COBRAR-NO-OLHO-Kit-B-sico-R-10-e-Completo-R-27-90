@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KIT DO PINTOR DO ADRI</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#0f0f0f;color:#fff}
+header{background:#111;padding:16px;text-align:center;border-bottom:3px solid #facc15}header b{font-size:22px;color:#facc15}
+.hero{padding:20px;text-align:center;background:linear-gradient(180deg,#1a1a1a,#0f0f0f)}
+.hero h1{font-size:30px;line-height:1.1;margin:8px 0}.hero h1 span{color:#22c55e}.hero h1 i{color:#ef4444;font-style:normal}
+.pill{display:inline-block;background:#facc15;color:#000;padding:10px 18px;border-radius:999px;font-weight:900;font-size:20px;margin:10px 0}
+ul{list-style:none;padding:0;text-align:left;max-width:480px;margin:10px auto}li{padding:6px 0}
+.card{background:#1f2937;border:1px solid #333;border-radius:14px;padding:14px;margin:12px}
+.btn{display:block;background:#facc15;color:#000;text-align:center;padding:14px;border-radius:10px;font-weight:900;text-decoration:none;margin:10px 0}
+.btn2{background:#22c55e;color:#fff}.tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;padding:10px;position:sticky;top:0;background:#111;z-index:9}
+.tabs button{padding:10px 12px;border-radius:999px;border:1px solid #444;background:#222;color:#fff;font-weight:bold}
+.tabs button.on{background:#facc15;color:#000}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border-radius:8px;border:1px solid #444;background:#111;color:#fff;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #333;padding:8px;text-align:left}
+.out{background:#000;border:1px solid #facc15;border-radius:10px;padding:12px;white-space:pre-wrap;margin-top:10px}
+.small{font-size:13px;opacity:.8}
+.price{font-size:32px;color:#22c55e;font-weight:900;text-align:center}
+</style></head><body>
+<header><b>KIT DO PINTOR DO ADRI</b><br><span class="small">FALA COM ADRIANO - WhatsApp 19 99893-2588 - Louveira-SP</span></header>
+<div class="hero"><h1>PINTOR,<br><span>PARE DE COBRAR</span><br><i>NO OLHO!</i></h1>
+<div class="pill">APENAS R$ 10,00</div>
+<ul><li>✅ Tabela de Preços Automática</li><li>✅ 5 Modelos de Orçamento Prontos</li><li>✅ Acesso Imediato por E-mail e WhatsApp</li><li>✅ Editável e pronto para imprimir</li><li>✅ +1200 Pintores Aprovaram</li></ul>
+<a class="btn" href="#kits">QUERO O MEU KIT AGORA</a></div>
+
+<div class="card"><h2>Pintor, chega de cobrar no chute e perder cliente</h2><p>Tenha a Tabela de Preços e os Orçamentos prontos pra usar, passe confiança desde a primeira visita.</p>
+<div style="text-align:center"><b>KIT BÁSICO</b><div class="price">R$ 10,00</div><span class="small">Tabela + 5 orçamentos</span></div>
+<a class="btn" href="#kits">QUERO O KIT BÁSICO</a>
+<div style="text-align:center"><b>KIT COMPLETO</b><div class="price">R$ 27,90</div><span class="small">de R$ 110,00 - Economize R$ 82,10</span></div>
+<a class="btn btn2" href="#kits">QUERO O KIT COMPLETO</a></div>
+
+<div id="kits" class="card"><h2>MEUS KITS</h2><p class="small">Use, edite e mande no WhatsApp direto do celular.</p>
+<div class="tabs" id="tabs"></div>
+<div id="conteudo"></div></div>
+<div class="card" style="text-align:center"><b>QUER UM APP COMO ESSE? FALA COM ADRIANO</b><br><a class="btn btn2" href="https://wa.me/5519998932588?text=Quero%20o%20Kit%20do%20Pintor%20do%20Adri">CHAMAR NO WHATSAPP</a></div>
+<script>
+const servicos=[
+["Pintura parede interna m²",28],["Pintura parede externa m²",35],["Massa corrida m²",22],["Selador m²",8],["Textura m²",45],["Grafiato m²",55],["Verniz porta unidade",120],["Pintura porta unidade",150],["Pintura portão m²",60],["Pintura telhado m²",40],["Pintura piso m²",38],["Esmalte sintético m²",42],["Látex acrílica m²",30],["Lixa e preparação m²",10],["Pintura teto m²",32],["Pintura escada m²",50],["Pintura grade m²",55],["Pintura janela unidade",90],["Pintura fachada m²",48],["Impermeabilização m²",65]
+];
+let lista=[...servicos]; let comodos=[];
+const modelos={"Parede Interna":28,"Casa Completa":32,"Apartamento":30,"Comércio":38,"Telhado":40};
+function setTab(n){document.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('on',i===n));render(n)}
+function render(n){
+ let c=document.getElementById('conteudo');
+ if(n===0){c.innerHTML=`<input id="busca" placeholder="Buscar serviço..." oninput="filtrar()"><div id="tab"></div><input id="novoNome" placeholder="Novo serviço"><input id="novoPreco" type="number" placeholder="Preço R$"><button class="btn" onclick="addServ()">+ ADICIONAR SERVIÇO</button>`;filtrar();}
+ if(n===1){c.innerHTML=`<label>Modelo</label><select id="modelo">${Object.keys(modelos).map(k=>`<option>${k}</option>`).join('')}</select><input id="cli" placeholder="Nome do cliente"><input id="tel" placeholder="WhatsApp do cliente"><input id="area" type="number" placeholder="Área em m² ex: 50"><input id="mat" type="number" placeholder="Valor material R$"><input id="mao" type="number" placeholder="Valor mão de obra R$"><button class="btn" onclick="gerarOrc()">GERAR ORÇAMENTO</button><div id="outOrc" class="out">Preencha e gere.</div><button class="btn btn2" onclick="zapOrc()">MANDAR NO WHATSAPP</button>`;}
+ if(n===2){c.innerHTML=`<select id="tipoC"><option>Empreitada</option><option>Por Diária</option></select><input id="cCli" placeholder="Nome do cliente"><input id="cVal" placeholder="Valor R$"><input id="cPrazo" placeholder="Prazo ex: 7 dias"><button class="btn" onclick="gerarContrato()">GERAR CONTRATO</button><div id="outC" class="out"></div>`;}
+ if(n===3){c.innerHTML=`<input id="gCli" placeholder="Nome do cliente"><input id="gServ" placeholder="Serviço feito"><input id="gPrazo" placeholder="Garantia ex: 12 meses"><button class="btn" onclick="gerarGarantia()">GERAR TERMO</button><div id="outG" class="out"></div>`;}
+ if(n===4){c.innerHTML=`<input id="comodo" placeholder="Cômodo ex: Sala"><input id="larg" type="number" placeholder="Largura m"><input id="alt" type="number" placeholder="Altura m"><button class="btn" onclick="addComodo()">+ ADICIONAR CÔMODO</button><div id="listaC"></div>`;}
+ if(n===5){c.innerHTML=`<input id="rCli" placeholder="Nome do cliente"><input id="rVal" type="number" placeholder="Valor R$"><input id="rServ" placeholder="Serviço"><button class="btn" onclick="gerarRecibo()">GERAR RECIBO</button><div id="outR" class="out"></div>`;}
+}
+function filtrar(){let q=(document.getElementById('busca')?.value||'').toLowerCase();let rows=lista.filter(s=>s[0].toLowerCase().includes(q)).map(s=>`<tr><td>${s[0]}</td><td><b>R$ ${s[1]},00</b></td></tr>`).join('');document.getElementById('tab').innerHTML=`<table><tr><th>Serviço</th><th>Preço</th></tr>${rows}</table>`}
+function addServ(){let n=document.getElementById('novoNome').value, p=Number(document.getElementById('novoPreco').value);if(!n||!p)return alert('Preencha nome e preço');lista.push([n,p]);filtrar();alert('Serviço adicionado!')}
+function gerarOrc(){let m=document.getElementById('modelo').value, area=Number(document.getElementById('area').value||0), mat=Number(document.getElementById('mat').value||0), mao=Number(document.getElementById('mao').value||0);let precoM2=modelos[m];let total=area*precoM2+mat+mao;let txt=`ORÇAMENTO - KIT DO PINTOR DO ADRI\nCliente: ${document.getElementById('cli').value}\nWhatsApp: ${document.getElementById('tel').value}\nModelo: ${m}\nÁrea: ${area} m² x R$ ${precoM2} = R$ ${(area*precoM2).toFixed(2)}\nMaterial: R$ ${mat.toFixed(2)}\nMão de obra: R$ ${mao.toFixed(2)}\nTOTAL: R$ ${total.toFixed(2)}\nValidade: 7 dias\nFala com Adriano - 19 99893-2588`;document.getElementById('outOrc').innerText=txt;window._orc=txt}
+function zapOrc(){if(!window._orc)return alert('Gere o orçamento primeiro');window.open('https://wa.me/5519998932588?text='+encodeURIComponent(window._orc))}
+function gerarContrato(){let t=`CONTRATO DE PRESTAÇÃO DE SERVIÇO - ${document.getElementById('tipoC').value}\nContratante: ${document.getElementById('cCli').value}\nValor: R$ ${document.getElementById('cVal').value}\nPrazo: ${document.getElementById('cPrazo').value}\nGarantia: 12 meses para mão de obra.\nPagamento: 50% entrada + 50% na entrega.\nAssinatura do Pintor: _________________\nAssinatura do Cliente: _________________`;document.getElementById('outC').innerText=t}
+function gerarGarantia(){let t=`TERMO DE GARANTIA\nCliente: ${document.getElementById('gCli').value}\nServiço: ${document.getElementById('gServ').value}\nGarantia: ${document.getElementById('gPrazo').value} para mão de obra.\nNão cobre danos por infiltração externa, batidas ou má conservação.\nAdriano - 19 99893-2588`;document.getElementById('outG').innerText=t}
+function addComodo(){let c=document.getElementById('comodo').value, l=Number(document.getElementById('larg').value), a=Number(document.getElementById('alt').value);if(!c||!l||!a)return alert('Preencha tudo');comodos.push({c,area:l*a});let total=comodos.reduce((s,x)=>s+x.area,0);document.getElementById('listaC').innerHTML=comodos.map(x=>`${x.c}: ${x.area.toFixed(2)} m²<br>`).join('')+`<b>TOTAL: ${total.toFixed(2)} m²</b>`}
+function gerarRecibo(){let t=`RECIBO DE PAGAMENTO\nRecebi de ${document.getElementById('rCli').value} o valor de R$ ${document.getElementById('rVal').value} referente a ${document.getElementById('rServ').value}.\nData: ${new Date().toLocaleDateString('pt-BR')}\nAssinatura: _________________\nAdriano - 19 99893-2588`;document.getElementById('outR').innerText=t}
+let tabs=["Tabela de Preços","Orçamento","Contrato","Termo Garantia","Ficha Medição","Recibo"];
+document.getElementById('tabs').innerHTML=tabs.map((t,i)=>`<button onclick="setTab(${i})">${t}</button>`).join('');
+setTab(0);
+</script></body></html>
